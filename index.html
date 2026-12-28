@@ -122,7 +122,7 @@ body.bar-off .mbar{transform:translateY(110%);transition:transform .25s ease}
 }
 </style>
 </head>
-<body>
+<body class="bar-off">
 <div class="note">Prévia não oficial — proposta de novo site para a Padaria Verderosa (os endereços de site listados hoje retornam 404). Este não é o site oficial da padaria.</div>
 <header>
   <div class="w hd">
@@ -250,7 +250,8 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let contactVisible=false;
 const barState=()=>{
   const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-24;
-  document.body.classList.toggle('bar-off',contactVisible||atEnd);
+  const atTop=sc.scrollTop<120;
+  document.body.classList.toggle('bar-off',contactVisible||atEnd||atTop);
 };
 if('IntersectionObserver' in window){
   new IntersectionObserver(es=>{contactVisible=es[0].isIntersecting;barState();},{root:sc,threshold:.08}).observe(document.getElementById('contato'));
